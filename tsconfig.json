@@ -16,6 +16,7 @@
     "incremental": true,
     "types": ["node", "vitest/globals"],
     "paths": {
+      "@/*": ["./*"],
       "@/components/*": ["./app/components/*"],
       "@/utils/*": ["./utils/*"],
       "@/styles/*": ["./styles/*"]
