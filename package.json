@@ -2,6 +2,8 @@
   "name": "boilerplate-next-tailwind-vitest-oxlint",
   "version": "0.1.0",
   "private": true,
+  "description": "A next.js boilerplate with TypeScript, Tailwind, Oxlint, Oxfmt",
+  "homepage": "https://github.com/rbelling/boilerplate-next-tailwind-vitest-oxlint.git",
   "author": "Riccardo Bellingeri",
   "type": "module",
   "scripts": {
@@ -10,7 +12,8 @@
     "start": "next start",
     "lint": "oxlint .",
     "format": "npm run lint -- --fix && oxfmt format --write .",
-    "test": "vitest --run"
+    "test": "vitest --run",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.2.4",
@@ -28,13 +31,21 @@
     "@types/testing-library__jest-dom": "^5.14.9",
     "@vitejs/plugin-react": "^6.0.1",
     "@vitest/ui": "^4.1.3",
+    "husky": "^9.1.7",
     "jsdom": "^29.1.0",
+    "lint-staged": "^16.4.0",
     "oxfmt": "^0.44.0",
     "oxlint": "^1.59.0",
     "oxlint-tsgolint": "^0.20.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.5"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,md,mdx,json,css}": [
+      "oxlint --fix",
+      "oxfmt format --write"
+    ]
   },
   "engines": {
     "node": "24"
