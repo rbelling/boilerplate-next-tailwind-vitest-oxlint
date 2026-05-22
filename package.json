@@ -42,8 +42,10 @@
     "vitest": "^4.1.5"
   },
   "lint-staged": {
+    "*.{ts,tsx,js,mjs}": [
+      "oxlint"
+    ],
     "*.{ts,tsx,js,mjs,md,mdx,json,css}": [
-      "oxlint --fix",
       "oxfmt format --write"
     ]
   },
